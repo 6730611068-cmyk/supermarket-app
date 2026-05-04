@@ -1,0 +1,50 @@
+<%- include('partials/header.ejs') %>
+<%- include('partials/navbar.ejs') %>
+
+<div class="container">
+    <div class="py-3" style="max-width: 600px; margin: auto;">
+        <h3>เพิ่มสินค้าใหม่</h3>
+        <hr>
+        <% if (message != '') { %>
+            <p class="text-center text-danger"><%= message %></p>
+        <% } %>
+        <form method="post" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label class="form-label">ชื่อสินค้า</label>
+                <input type="text" class="form-control" name="name" placeholder="ชื่อสินค้า" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">หมวดหมู่</label>
+                <input type="text" class="form-control" name="category" placeholder="หมวดหมู่" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">ราคา</label>
+                <input type="number" class="form-control" name="price" placeholder="ราคา" min="0" step="0.01" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">จำนวนสต็อก</label>
+                <input type="number" class="form-control" name="stock" placeholder="จำนวนสต็อก" min="0" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">รูปภาพสินค้า</label>
+                <input type="file" class="form-control" name="image" accept="image/*" 
+                    onchange="previewImage(this)" required>
+                <img id="preview" src="" class="mt-2 rounded" width="200" style="display:none">
+            </div>
+            <button type="submit" class="btn btn-success">เพิ่มสินค้า</button>
+            <a href="/" class="btn btn-secondary">ยกเลิก</a>
+        </form>
+    </div>
+</div>
+
+<script>
+    function previewImage(input) {
+        const img = document.getElementById('preview');
+        if (input.files && input.files[0]) {
+            img.src = URL.createObjectURL(input.files[0]);
+            img.style.display = 'block';
+        }
+    }
+</script>
+
+<%- include('partials/footer.ejs') %>

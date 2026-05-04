@@ -1,0 +1,60 @@
+<%- include('partials/header.ejs') %>
+<%- include('partials/navbar.ejs') %>
+
+<div class="container">
+    <div class="py-3" style="max-width: 600px; margin: auto;">
+        <h3>แก้ไขสินค้า</h3>
+        <hr>
+        <% if (message != '') { %>
+            <p class="text-center text-danger"><%= message %></p>
+        <% } %>
+
+        <% if (product) { %>
+        <form method="post" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label class="form-label">ชื่อสินค้า</label>
+                <input type="text" class="form-control" name="name" value="<%= product.name %>" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">หมวดหมู่</label>
+                <input type="text" class="form-control" name="category" value="<%= product.category %>" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">ราคา</label>
+                <input type="number" class="form-control" name="price" value="<%= product.price %>" min="0" step="0.01" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">จำนวนสต็อก</label>
+                <input type="number" class="form-control" name="stock" value="<%= product.stock %>" min="0" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">รูปภาพ (อัปโหลดใหม่เพื่อเปลี่ยน)</label>
+                <input type="file" class="form-control" name="image" accept="image/*"
+                    onchange="previewImage(this)">
+                <input type="hidden" name="old_image" value="<%= product.image %>">
+                <% if (product.image) { %>
+                    <img id="preview" width="200" src="/uploads/<%= product.image %>" class="mt-2 rounded">
+                <% } else { %>
+                    <img id="preview" src="" width="200" class="mt-2 rounded" style="display:none">
+                <% } %>
+            </div>
+            <button type="submit" class="btn btn-success">บันทึก</button>
+            <a href="/" class="btn btn-secondary">ยกเลิก</a>
+        </form>
+        <% } else { %>
+            <p class="text-center">ไม่พบสินค้า</p>
+        <% } %>
+    </div>
+</div>
+
+<script>
+    function previewImage(input) {
+        const img = document.getElementById('preview');
+        if (input.files && input.files[0]) {
+            img.src = URL.createObjectURL(input.files[0]);
+            img.style.display = 'block';
+        }
+    }
+</script>
+
+<%- include('partials/footer.ejs') %>
